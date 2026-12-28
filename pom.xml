@@ -69,7 +69,7 @@
 
     <modules>
         <module>1_SpringBeanCreation</module>
-<!--        <module>chapter02-boot</module>-->
+        <module>1_SpringBeanCreation_boot</module>
     </modules>
 
     <dependencies>
@@ -98,6 +98,12 @@
                 <version>${spring-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.spring6</groupId>
+                <artifactId>1_SpringBeanCreation</artifactId>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
