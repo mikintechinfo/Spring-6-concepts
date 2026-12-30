@@ -8,7 +8,7 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * Created by iuliana.cosmina on 1/28/17.
+ * Created by mpatel
  */
 public class TestHelloWorldSpringDI {
 

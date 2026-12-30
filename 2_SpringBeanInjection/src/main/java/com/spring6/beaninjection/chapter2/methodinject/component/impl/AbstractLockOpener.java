@@ -32,8 +32,10 @@ import com.spring6.beaninjection.chapter2.methodinject.component.KeyHelper;
 import org.springframework.beans.factory.annotation.Lookup;
 import org.springframework.stereotype.Component;
 
+import static java.lang.System.out;
+
 /**
- * Created by iuliana.cosmina on 07/03/2022
+ * Created by mpatel
  */
 @Component("abstractLockOpener")
 public abstract class AbstractLockOpener implements LockOpener {
@@ -44,6 +46,7 @@ public abstract class AbstractLockOpener implements LockOpener {
 
     @Override
     public void openLock() {
+        out.println("openLock in  AbstractLockOpener using " + this.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(this)));
         getMyKeyOpener().open();
     }
 }

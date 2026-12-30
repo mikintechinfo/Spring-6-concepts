@@ -36,7 +36,7 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * Created by iuliana.cosmina on 16/12/2021
+ * Created by mpatel
  */
 public class TestHelloWorldSpringAnnotated {
 

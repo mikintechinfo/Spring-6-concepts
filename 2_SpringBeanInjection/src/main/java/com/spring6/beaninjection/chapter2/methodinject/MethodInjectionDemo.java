@@ -32,10 +32,14 @@ import com.spring6.beaninjection.chapter2.methodinject.config.LookupConfig;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.util.StopWatch;
 
+import java.lang.management.ManagementFactory;
+import java.lang.management.MemoryMXBean;
+import java.lang.management.MemoryUsage;
+
 import static java.lang.System.out;
 
 /**
- * Created by iuliana.cosmina on 07/03/2022
+ * Created by mpatel
  */
 public class MethodInjectionDemo {
     public static void main(String... args) {
@@ -43,9 +47,15 @@ public class MethodInjectionDemo {
 
         var abstractLockOpener = ctx.getBean("abstractLockOpener", LockOpener.class);
         var standardLockOpener = ctx.getBean("standardLockOpener", LockOpener.class);
+        var objectProviderLockOpener = ctx.getBean("objectProviderLockOpener", LockOpener.class);
 
+        out.println("-------------------------abstractLockOpener--------------------------------------");
         displayInfo("abstractLockOpener", abstractLockOpener);
+        out.println("-------------------------standardLockOpener--------------------------------------");
         displayInfo("standardLockOpener", standardLockOpener);
+        out.println("-------------------------objectProviderLockOpener--------------------------------------");
+        displayInfo("objectProviderLockOpener", objectProviderLockOpener);
+        out.println("---------------------------------------------------------------------------------");
     }
 
     public static void displayInfo(String beanName, LockOpener lockOpener) {
@@ -54,16 +64,36 @@ public class MethodInjectionDemo {
 
         out.println("[" + beanName + "]: KeyHelper Instances the Same?  " + (keyHelperOne == keyHelperTwo));
 
+        MemoryMXBean memoryMXBean = ManagementFactory.getMemoryMXBean();
+        System.gc();
+        MemoryUsage heapBefore = memoryMXBean.getHeapMemoryUsage();
+
+        long peakMem = 0;
         var stopWatch = new StopWatch();
         stopWatch.start("lookupDemo");
 
-        for (var x = 0; x < 100_000; x++) {
+        for (var x = 0; x < 10; x++) {
             var keyHelper = lockOpener.getMyKeyOpener();
             keyHelper.open();
+            long current = memoryMXBean.getHeapMemoryUsage().getUsed();
+            if (current > peakMem) {
+                peakMem = current;
+            }
         }
         stopWatch.stop();
-        out.println("100000 gets took " + stopWatch.getTotalTimeMillis() + " ms");
+        out.println("10000 gets took " + stopWatch.getTotalTimeMillis() + " ms");
+
+        System.gc();
+        MemoryUsage heapAfter = memoryMXBean.getHeapMemoryUsage();
+
+        long baseMem = heapBefore.getUsed();
+        long extraAllocated = peakMem - baseMem;
+        out.println("[" + beanName + "]: Heap before loop: " + String.format("%.2f", baseMem / 1024.0 / 1024.0) + " MB");
+        out.println("[" + beanName + "]: Heap peak (max during loop): " + String.format("%.2f", peakMem / 1024.0 / 1024.0) + " MB");
+        out.println("[" + beanName + "]: Extra memory allocated: " + String.format("%.2f", extraAllocated / 1024.0 / 1024.0) + " MB");
+        out.println("[" + beanName + "]: Heap after GC: " + String.format("%.2f", heapAfter.getUsed() / 1024.0 / 1024.0) + " MB");
     }
+    // from logs we can see creating new prototype object taking less time. but might be consuming memory.
 }
 
 

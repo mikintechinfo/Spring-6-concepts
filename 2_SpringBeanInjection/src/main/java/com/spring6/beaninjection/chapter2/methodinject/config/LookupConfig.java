@@ -31,7 +31,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Created by iuliana.cosmina on 07/03/2022
+ * Created by mpatel
  */
 @Configuration
 @ComponentScan(basePackages = "com.spring6.beaninjection.chapter2.methodinject")

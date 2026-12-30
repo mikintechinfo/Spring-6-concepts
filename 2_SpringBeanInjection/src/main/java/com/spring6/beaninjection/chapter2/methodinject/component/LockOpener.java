@@ -28,7 +28,7 @@ SOFTWARE.
 package com.spring6.beaninjection.chapter2.methodinject.component;
 
 /**
- * Created by iuliana.cosmina on 07/03/2022
+ * Created by mpatel
  */
 public interface LockOpener {
     KeyHelper getMyKeyOpener();

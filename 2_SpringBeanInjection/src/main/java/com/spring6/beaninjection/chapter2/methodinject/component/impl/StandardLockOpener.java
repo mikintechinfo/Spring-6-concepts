@@ -33,8 +33,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
+import static java.lang.System.out;
+
 /**
- * Created by iuliana.cosmina on 07/03/2022
+ * Created by mpatel
  */
 @Component("standardLockOpener")
 public class StandardLockOpener implements LockOpener {
@@ -44,16 +46,19 @@ public class StandardLockOpener implements LockOpener {
     @Autowired
     @Qualifier("keyHelper")
     public void setKeyHelper(KeyHelper keyHelper) {
+        out.println("setKeyHelper in  StandardLockOpener using " + keyHelper.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(keyHelper)));
         this.keyHelper = keyHelper;
     }
 
     @Override
     public KeyHelper getMyKeyOpener() {
+        out.println("getMyKeyOpener in  StandardLockOpener using " + keyHelper.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(keyHelper)));
         return keyHelper;
     }
 
     @Override
     public void openLock() {
+        out.println("openLock in  StandardLockOpener using" + keyHelper.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(keyHelper)));
         keyHelper.open();
     }
 }
