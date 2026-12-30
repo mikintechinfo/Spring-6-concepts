@@ -70,6 +70,8 @@
     <modules>
         <module>1_SpringBeanCreation</module>
         <module>1_SpringBeanCreation_boot</module>
+        <module>2_springBeanInjection</module>
+<!--        <module>3_SpringBeanLifecycle</module>-->
     </modules>
 
     <dependencies>
@@ -105,6 +107,16 @@
                 <artifactId>1_SpringBeanCreation</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.spring6</groupId>
+                <artifactId>2_springBeanInjection</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+<!--            <dependency>-->
+<!--                <groupId>com.spring6</groupId>-->
+<!--                <artifactId>3_SpringBeanLifecycle</artifactId>-->
+<!--                <version>${project.version}</version>-->
+<!--            </dependency>-->
         </dependencies>
     </dependencyManagement>
 
